@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day ❤️</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ffb3c6, #ffe5ec);
+        font-family: "Segoe UI", Arial, sans-serif;
+        text-align: center;
+        padding-top: 60px;
+        overflow-x: hidden;
+        overflow-y: hidden;
+        position: relative;
+    }
+
+    /* FLOATING HEARTS */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        color: #ff2f6d;
+        font-size: 22px;
+        animation: floatUp 8s linear infinite, beat 1s infinite alternate;
+        opacity: 0.7;
+        filter: drop-shadow(0 0 8px rgba(255,47,109,0.7));
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-115vh); opacity: 0; }
+    }
+
+    @keyframes beat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+
+    /* INTRO */
+    #intro {
+        cursor: pointer;
+    }
+
+    .envelope-container {
+        position: relative;
+        width: 380px;
+        height: 240px;
+        margin: auto;
+        animation: shake 3s infinite;
+        filter: drop-shadow(0 0 20px #ff6f91);
+    }
+
+    @keyframes shake {
+        0%,100% { transform: rotate(0deg); }
+        25% { transform: rotate(1.5deg); }
+        50% { transform: rotate(-1.5deg); }
+        75% { transform: rotate(1.5deg); }
+    }
+
+    .envelope {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #ff3f7f, #ff6f91);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(255,63,127,0.55);
+        transition: 0.5s all;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        0% { box-shadow: 0 0 25px rgba(255,63,127,0.5); }
+        50% { box-shadow: 0 0 40px rgba(255,63,127,0.8); }
+        100% { box-shadow: 0 0 25px rgba(255,63,127,0.5); }
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 190px solid transparent;
+        border-right: 190px solid transparent;
+        border-bottom: 120px solid #ff9ab8;
+        transform-origin: top;
+        transition: transform 1.2s ease;
+    }
+
+    .letter {
+        position: absolute;
+        width: 88%;
+        height: 160px;
+        background: #fff5f8;
+        top: 28px;
+        left: 6%;
+        border-radius: 12px;
+        transition: transform 1.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ff2f6d;
+        font-weight: bold;
+        font-size: 32px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .open .flap {
+        transform: rotateX(180deg);
+    }
+
+    .open .letter {
+        transform: translateY(-175px);
+    }
+
+    #intro p {
+        margin-top: 20px;
+        font-size: 22px;
+        color: #7a1e3a;
+        font-weight: 500;
+    }
+
+    /* SPARKLES */
+    .sparkle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 14px white;
+        animation: sparkle 1.1s ease-out forwards;
+    }
+
+    @keyframes sparkle {
+        from { opacity: 1; }
+        to {
+            transform: translate(var(--x), var(--y)) scale(0);
+            opacity: 0;
+        }
+    }
+
+    /* CARD */
+    #card {
+        display: none;
+        margin-top: 35px;
+        position: relative;
+    }
+
+    .card-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .side-image {
+        width: 150px;
+        max-width: 20vw;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        animation: fadeInSide 1.5s ease forwards;
+    }
+
+    @keyframes fadeInSide {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+        background: linear-gradient(135deg, #ffffff, #fff0f6);
+        padding: 34px;
+        border-radius: 30px;
+        box-shadow: 0 25px 50px rgba(255,47,109,0.35);
+        animation: fadeIn 1.8s ease;
+        max-width: 400px;
+        display: inline-block;
+    }
+
+    .image-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    img.card-img {
+        width: 330px;
+        max-width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+
+    .name-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        font-size: 52px;
+        font-weight: bold;
+        letter-spacing: 8px;
+        text-shadow: 0 0 20px rgba(255,255,255,0.6),
+                     2px 2px 12px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+        color: #ff2f6d;
+        margin-top: 24px;
+        font-size: 32px;
+    }
+
+    p {
+        color: #6b1f3a;
+        font-size: 20px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" onclick="openEnvelope()">
+    <div class="envelope-container" id="env">
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="letter">💌</div>
+        </div>
+    </div>
+    <p>Click to open 💕</p>
+</div>
+
+<!-- CARD -->
+<div id="card">
+    <div class="card-wrapper">
+        <img src="c:\Users\Lawrence\OneDrive\Desktop\New folder\GWpyOkKXwAA9gop.jpg" alt="Left Flower" class="side-image">
+        
+        <div class="card">
+            <div class="image-container">
+                <img src="c:\Users\Lawrence\Downloads\af120624-757e-420b-bf27-61a135c42b8f.jpg" alt="Flowers" class="card-img">
+            </div>
+
+            <h1>Happy Valentine’s Day, Adri. ❤️</h1>
+            <p>Just a little reminder that you’re deeply appreciated 🌸</p>
+        </div>
+
+        <img src="c:\Users\Lawrence\OneDrive\Desktop\New folder\images.jpg" alt="Right Flower" class="side-image">
+    </div>
+</div>
+
+<script>
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 18 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }, 500);
+
+    function openEnvelope() {
+        document.getElementById("env").style.animation = "none";
+        document.querySelector(".envelope").classList.add("open");
+
+        for (let i = 0; i < 35; i++) {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.style.left = "50%";
+            sparkle.style.top = "50%";
+            sparkle.style.setProperty("--x", `${Math.random()*260-130}px`);
+            sparkle.style.setProperty("--y", `${Math.random()*260-130}px`);
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1100);
+        }
+
+        setTimeout(() => {
+            document.getElementById("intro").style.display = "none";
+            document.getElementById("card").style.display = "block";
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
